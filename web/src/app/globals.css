@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+:root {
+  --background: #070d18;
+  --foreground: #e7eef8;
+  --muted: #93a4bd;
+  --surface: #10192b;
+  --surface-2: #18243a;
+  --line: #2a3b55;
+  --accent: #3b82f6;
+  --win: #3ddc97;
+  --loss: #ff6b7a;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-win: var(--win);
+  --color-loss: var(--loss);
+  --font-sans: var(--font-geist-sans);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), "Segoe UI", "Hiragino Sans", "Yu Gothic UI",
+    sans-serif;
+}

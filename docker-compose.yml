@@ -1,0 +1,22 @@
+
+services:
+  db:
+    image: postgres:17
+    container_name: lol-analysis-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: loluser
+      POSTGRES_PASSWORD: localpassword
+      POSTGRES_DB: lol_analysis
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U loluser -d lol_analysis"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
